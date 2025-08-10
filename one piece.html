@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Camera, Mic & Location Access</title>
+</head>
+<body>
+  <h2>Camera & Mic</h2>
+  <video id="video" autoplay playsinline width="320" height="240"></video>
+
+  <h2>Location</h2>
+  <p id="location">Location not fetched yet...</p>
+
+  <h2>Send a Message</h2>
+  <input type="text" id="message" placeholder="Type your message">
+  <button onclick="sendMessage()">Send</button>
+  <p id="displayMessage"></p>
+
+  <script>
+    // Camera & Mic
+    navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+      .then(stream => {
+        document.getElementById('video').srcObject = stream;
+      })
+      .catch(error => {
+        alert("Camera/Mic access denied or error: " + error);
+      });
+
+    // Location
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        position => {
+          document.getElementById("location").innerText =
+            "Latitude: " + position.coords.latitude + 
+            ", Longitude: " + position.coords.longitude;
+        },
+        error => {
+          document.getElementById("location").innerText =
+            "Location access denied or error.";
+        }
+      );
+    } else {
+      document.getElementById("location").innerText = "Geolocation not supported.";
+    }
+
+    // Send Message
+    function sendMessage() {
+      let msg = document.getElementById("message").value;
+      document.getElementById("displayMessage").innerText = "Message: " + msg;
+    }
+  </script>
+</body>
+</html>
